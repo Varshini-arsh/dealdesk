@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: dealdesk
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.12.0"
+      - key: GEMINI_API_KEY
+        sync: false
